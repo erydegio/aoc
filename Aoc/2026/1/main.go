@@ -1,11 +1,9 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
 	"os"
 	"sort"
-	"strconv"
 )
 
 type occurrence struct {
@@ -25,19 +23,14 @@ func main() {
 }
 
 func run(path string) error {
-	file, err := os.Open(path)
+	numbers, err := read(path)
 	if err != nil {
-		return fmt.Errorf("apertura di %q: %w", path, err)
+		return err
 	}
-	
-	defer file.Close()
 
-	scanner := bufio.NewScanner(file)
 	counter := make(map[int]int)
 
-	for scanner.Scan() {
-		line := scanner.Text()
-		number, _ := strconv.Atoi(line)
+	for _, number := range numbers {
 		counter[number]++
 	}
 
@@ -58,7 +51,6 @@ func run(path string) error {
 
 	fmt.Println(result1)
 	fmt.Println(result2)
-
 
 	return nil
 }
