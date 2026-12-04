@@ -10,7 +10,6 @@ func readLine(path string) ([]rune, error) {
 	if err != nil {
 		return nil, fmt.Errorf("error reading %q: %w", path, err)
 	}
-	  fmt.Println(string(file))
 	return []rune(string(file)), nil
 }
 

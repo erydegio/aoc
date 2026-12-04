@@ -25,32 +25,49 @@ func run(path string) error {
 	
 	program, _ := readLine(path)
 
-    res1 := 0
-	currentpos := 0
+    firstCost := totalCost(program)
+	reArrange(program)
+	newCost := totalCost(program)
 
-	for _, destination := range program { 
-
-		steps, targetPosInPattern := calcDistance(pattern, currentpos, destination) 
-
-		res1 += steps
-		currentpos = targetPosInPattern
-	}
-
-	fmt.Println(res1)
+	fmt.Println(firstCost, newCost)
 	return nil
 }
 
+func totalCost(program []rune) int {
+    res := 0
+	currentpos := 0
 
-func calcDistance(pattern []rune, start int, target rune) (int,int) {
-    targetPosInPattern := slices.Index(pattern, target)
+	for _, destination := range program { 
+		steps, targetPos := distance(pattern, currentpos, destination) 
+		res += steps
+		currentpos = targetPos
+	}
+
+	return res
+}
+
+func reArrange(program []rune) {
+
+	currentpos := 0
+
+    slices.SortFunc(program, func(a, b rune) int {
+        distancea, _ := distance(pattern, currentpos, a)
+        distanceb, _ := distance(pattern, currentpos, b)
+        return distanceb - distancea
+    })
+}
+
+
+func distance(pattern []rune, start int, target rune) (int,int) {
+    targetPos := slices.Index(pattern, target)
    
-    steps := (targetPosInPattern - start + limit) % limit
+    steps := (targetPos - start + limit) % limit
 
     if steps == 0 {
         steps = limit
     }
 
-    return steps, targetPosInPattern
+    return steps, targetPos
 }
 
 
